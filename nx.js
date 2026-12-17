@@ -24,8 +24,8 @@
       h=h.replace(/(?:window\.)?history\.back\s*\(\s*\)\s*;?/g,'window.nxHome();');
       h=h.replace(/(?:window\.)?location\.(?:href|assign|replace)\s*(?:=|\()\s*['"](?:\.\/|\/Website\/|https:\/\/luna-korean\.github\.io\/Website\/)?(?:index\.html)?['"]\s*\)?\s*;?/g,'window.nxHome();');
       h=h.replace(/href\s*=\s*['"](?:\.\/|\/Website\/|https:\/\/luna-korean\.github\.io\/Website\/)?index\.html['"]/gi,'href="'+HOME+'"');
-      var BACK='<'+'script>(function(){var HOME="'+HOME+'";function home(){location.href=HOME}window.nxHome=home;window.goToHome=home;try{history.back=home}catch(e){}document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("a,button,[onclick]");if(!t)return;var sig=(t.getAttribute("onclick")||"")+(t.getAttribute("href")||"");var tx=(t.textContent||"").trim();if(/history\.back|goToHome|nxHome|index\.html/.test(sig)||tx==="رجوع"||tx.indexOf("رجوع للرئيسية")===0){e.preventDefault();e.stopImmediatePropagation();home()}},true)})()<\/'+'script>';
-      h=h.replace(/<\/body>/i,BACK+'</body>');
+      var BACK='<'+'script>(function(){var HOME="'+HOME+'";function home(){location.href=HOME}window.nxHome=home;window.goToHome=home;try{history.back=home}catch(e){}document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("a,button,[onclick]");if(!t)return;var sig=(t.getAttribute("onclick")||"")+(t.getAttribute("href")||"");var tx=(t.textContent||"").replace(/\s+/g," ").trim();if(/history\.back|goToHome|nxHome|index\.html/.test(sig)||tx==="رجوع"||tx.indexOf("رجوع للرئيسية")>=0){e.preventDefault();e.stopImmediatePropagation();home()}},true)})()<\/'+'script>';
+      h=h.replace(/<head([^>]*)>/i,'<head$1>'+BACK);h=h.replace(/<\/body>/i,BACK+'</body>');
       document.open();document.write(h);document.close();
     }
     setTimeout(function(){
@@ -95,6 +95,6 @@
   var CHURL='https://luna-korean.github.io/Website/daily-challenge.html#start';
   window.nxChallenge=function(btn){
     btn.classList.add('press');
-    setTimeout(function(){btn.classList.remove('press');window.location.href=CHURL},220);
+    setTimeout(function(){btn.classList.remove('press');fetch(CHURL.split('#')[0],{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(h){var HOME='https://luna-korean.github.io/Luna-Korean-preview/';h=h.replace(/<head([^>]*)>/i,'<head$1><base href="https://luna-korean.github.io/Website/">');var B='<'+'script>(function(){function home(){location.href="'+HOME+'"}window.nxHome=home;window.goToHome=home;document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("a,button,[onclick]");if(!t)return;var sig=(t.getAttribute("onclick")||"")+(t.getAttribute("href")||"");var tx=(t.textContent||"").replace(/\s+/g," ").trim();if(/history\.back|goToHome|nxHome|index\.html/.test(sig)||tx.indexOf("رجوع للرئيسية")>=0){e.preventDefault();e.stopImmediatePropagation();home()}},true)})()<\/'+'script>';h=h.replace(/<\/body>/i,B+'</body>');try{history.pushState(null,'','#start')}catch(e){}document.open();document.write(h);document.close()}).catch(function(){window.location.href=CHURL})},220);
   };
 })();

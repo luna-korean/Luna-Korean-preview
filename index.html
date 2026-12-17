@@ -295,7 +295,7 @@
 
                 <!-- Actions -->
                 <div class="profile-actions">
-                    <a href="privacy-policy.html" target="_blank" class="action-link-web">
+                    <a href="https://luna-korean.github.io/Website/privacy-policy.html" target="_blank" class="action-link-web">
                         <i class="fa-solid fa-shield-halved"></i> سياسة الخصوصية
                     </a>
                     <button class="reset-btn-web" onclick="handleLogout()">
@@ -424,14 +424,6 @@
     </script>
 
     <!-- تسجيل Service Worker -->
-    <script>
-        if ("serviceWorker" in navigator) {
-            window.addEventListener("load", function () {
-                navigator.serviceWorker.register("service-worker.js", { scope: "/Website/" })
-                    .then(function () { console.log("✅ SW مسجل"); })
-                    .catch(function (e) { console.warn("❌ SW خطأ:", e); });
-            });
-        }
-    </script>
+    
 <script>window.nxHome=function(){location.href="https://luna-korean.github.io/Luna-Korean-preview/"};window.goToHome=window.nxHome;window.goBack=window.nxHome;</script></body>
 </html>

@@ -140,3 +140,5 @@ body.in-story .nx-nav,body.in-story .nx-top{display:none}
 .nx-comp .avatar-option:active{transform:scale(.95)}
 .nx-prev{margin-top:10px;padding:10px 12px;border-radius:14px;background:#ffffffaa;font-weight:700;font-size:13px;color:#5b1f8f;display:flex;gap:10px;align-items:center}
 .nx-prev span{font-size:26px}
+[hidden]{display:none!important}
+#navbar,.hero-banner,.lessons-grid,.stories-preview-grid,.section-head{display:none!important}
