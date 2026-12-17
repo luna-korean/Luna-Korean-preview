@@ -4993,6 +4993,37 @@ window.getStoryTitle = function (idx) {
   function dropSection(){var o=document.getElementById('nxOv');if(!o)return false;o.remove();document.documentElement.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});return true}
   function closeSection(){if(dropSection()&&history.state&&history.state.nxOv)history.back()}
   window.addEventListener('popstate',function(e){if(!(e.state&&e.state.nxOv))dropSection()});
+  /* شريط علوي واحد فقط: شريط الطبقة (nx-ovbar) هو زر الرجوع الوحيد،
+     فيُخفى زر «رجوع/رجوع للرئيسية» الداخلي في كل قسم حتى لا يتكرر السهم والشريط.
+     أزرار الرجوع الداخلية (مثل «رجوع للقائمة») تبقى كما هي. */
+  function dedupeBack(fr){
+    try{
+      var d=fr.contentDocument;if(!d||!d.documentElement||d.getElementById('nxDedupe'))return;
+      var st=d.createElement('style');st.id='nxDedupe';
+      st.textContent='[data-nx-dup-back]{display:none!important}';
+      (d.head||d.documentElement).appendChild(st);
+      function scan(){
+        var els=d.querySelectorAll('a,button');
+        for(var i=0;i<els.length;i++){
+          var el=els[i];
+          if(el.hasAttribute('data-nx-dup-back'))continue;
+          var oc=el.getAttribute('onclick')||'',href=el.getAttribute('href')||'';
+          var tx=(el.textContent||'').replace(/\s+/g,' ').trim();
+          var label=el.getAttribute('aria-label')||'';
+          var home=/goToHome\s*\(/.test(oc)||/nx\s*:\s*['"]close['"]/.test(oc)||/^\s*goBack\s*\(\s*\)\s*;?\s*$/.test(oc)
+            ||/(^|\/)index\.html($|[#?])/.test(href)
+            ||tx==='رجوع للرئيسية'||label==='رجوع للرئيسية';
+          if(home){
+            var row=el.closest?el.closest('.back-home-row'):null;
+            (row||el).setAttribute('data-nx-dup-back','1');
+          }
+        }
+      }
+      scan();
+      /* بعض الأقسام (التحدي) ترسم شريطها بعد التحميل، فتابع أي إضافة لاحقة */
+      new fr.contentWindow.MutationObserver(scan).observe(d.documentElement,{childList:true,subtree:true});
+    }catch(e){}
+  }
   function openSection(page,title,remote,leaveCloses){
     var had=!!document.getElementById('nxOv');
     if(!had)lastFocus=document.activeElement;
@@ -5007,7 +5038,7 @@ window.getStoryTitle = function (idx) {
     var inline=!remote&&window.NX_SEC&&window.NX_SEC[page];
     if(remote&&!navigator.onLine){ld.textContent='يلزم اتصال بالإنترنت لفتح هذا القسم';fr.remove()}
     else{
-      fr.addEventListener('load',function(){ld.style.display='none';if(++loads>1&&leaveCloses)closeSection()});
+      fr.addEventListener('load',function(){dedupeBack(fr);ld.style.display='none';if(++loads>1&&leaveCloses)closeSection()});
       if(inline)fr.srcdoc=inline;else fr.src=(remote?SITE:'')+page;
     }
     document.body.appendChild(ov);document.documentElement.style.overflow='hidden';
