@@ -20,8 +20,12 @@
       if(hide)h=h.replace(/<\/body>/i,HIDE+'</body>');
       h=h.replace(/<head([^>]*)>/i,'<head$1><base href="'+SITE+'">');
       if(!/<base /i.test(h))h='<base href="'+SITE+'">'+h;
-      h=h.replace(/<\/body>/i,'<'+'script>window.nxHome=function(){location.reload()};window.goToHome=window.nxHome;<\/'+'script></body>');
-      h=h.replace(/(history\.back\(\);|window\.location\.href\s*=\s*['"]index\.html['"];?)/g,'window.nxHome();');
+      var HOME='https://luna-korean.github.io/Luna-Korean-preview/';
+      h=h.replace(/(?:window\.)?history\.back\s*\(\s*\)\s*;?/g,'window.nxHome();');
+      h=h.replace(/(?:window\.)?location\.(?:href|assign|replace)\s*(?:=|\()\s*['"](?:\.\/|\/Website\/|https:\/\/luna-korean\.github\.io\/Website\/)?(?:index\.html)?['"]\s*\)?\s*;?/g,'window.nxHome();');
+      h=h.replace(/href\s*=\s*['"](?:\.\/|\/Website\/|https:\/\/luna-korean\.github\.io\/Website\/)?index\.html['"]/gi,'href="'+HOME+'"');
+      var BACK='<'+'script>(function(){var HOME="'+HOME+'";function home(){location.href=HOME}window.nxHome=home;window.goToHome=home;try{history.back=home}catch(e){}document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("a,button,[onclick]");if(!t)return;var sig=(t.getAttribute("onclick")||"")+(t.getAttribute("href")||"");var tx=(t.textContent||"").trim();if(/history\.back|goToHome|nxHome|index\.html/.test(sig)||tx==="رجوع"||tx.indexOf("رجوع للرئيسية")===0){e.preventDefault();e.stopImmediatePropagation();home()}},true)})()<\/'+'script>';
+      h=h.replace(/<\/body>/i,BACK+'</body>');
       document.open();document.write(h);document.close();
     }
     setTimeout(function(){
