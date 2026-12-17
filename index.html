@@ -5003,7 +5003,7 @@ window.getStoryTitle = function (idx) {
   };
   function openSection(page,title){
     /* بدون إطارات: نكتب صفحة القسم مباشرة مكان المعاينة، وزر الرجوع الأصلي في الصفحة يعيدك للرئيسية */
-    var h=SECS[page].replace(/<\/body>/i,'<'+'script>window.nxHome=function(){location.reload()};window.goToHome=window.nxHome;<\/script></body>');
+    var h=SECS[page].replace(/<\/body>/i,'<'+'script>window.nxHome=function(){location.href='https://luna-korean.github.io/Luna-Korean-preview/'};window.goToHome=window.nxHome;window.goBack=window.nxHome;<\/script></body>');
     document.open();document.write(h);document.close();
   }
   /* الإشعارات */
